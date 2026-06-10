@@ -293,26 +293,40 @@ function initPillButtons() {
   const btnResume  = document.getElementById('btn-resume');
   if (!btnContact || !btnResume) return;
 
-  const DUR  = 0.55;
-  const EASE = 'power3.inOut';
+  const pills = [
+    { id: 'contact', el: btnContact },
+    { id: 'resume',  el: btnResume  },
+  ];
+
+  const DUR        = 0.55;
+  const EASE       = 'power3.inOut';
+  const ACTIVE_BG  = '#f1f1f4';
+  const ACTIVE_FG  = '#141414';
+  const IDLE_BG    = '#707070';
+  const IDLE_FG    = '#ffffff';
+  const ACTIVE_GROW = 3;
+  const IDLE_GROW   = 1;
 
   let active = 'contact';
 
   function activate(which) {
     if (which === active) return;
     active = which;
-    if (which === 'contact') {
-      gsap.to(btnContact, { flexGrow: 3, backgroundColor: '#f1f1f4', color: '#141414', duration: DUR, ease: EASE, overwrite: true });
-      gsap.to(btnResume,  { flexGrow: 1, backgroundColor: '#707070', color: '#ffffff', duration: DUR, ease: EASE, overwrite: true });
-    } else {
-      gsap.to(btnResume,  { flexGrow: 3, backgroundColor: '#f1f1f4', color: '#141414', duration: DUR, ease: EASE, overwrite: true });
-      gsap.to(btnContact, { flexGrow: 1, backgroundColor: '#707070', color: '#ffffff', duration: DUR, ease: EASE, overwrite: true });
-    }
+    pills.forEach(p => {
+      const isActive = p.id === which;
+      gsap.to(p.el, {
+        flexGrow:        isActive ? ACTIVE_GROW : IDLE_GROW,
+        backgroundColor: isActive ? ACTIVE_BG   : IDLE_BG,
+        color:           isActive ? ACTIVE_FG   : IDLE_FG,
+        duration: DUR,
+        ease:     EASE,
+        overwrite: true,
+      });
+    });
   }
 
   // Hover drives the fluid swap
-  btnContact.addEventListener('mouseenter', () => activate('contact'));
-  btnResume.addEventListener('mouseenter',  () => activate('resume'));
+  pills.forEach(p => p.el.addEventListener('mouseenter', () => activate(p.id)));
 
   // Leaving the group resets to Contact Me as default
   const pillGroup = btnContact.closest('.btn-pill-group');
