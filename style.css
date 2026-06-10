@@ -482,6 +482,13 @@ a { text-decoration: none; color: inherit; }
   flex: 1 1 0;
   padding: 0 clamp(12px, 1.2vw, 18px);
 }
+/* Hire on Contra — contracted (1 part) by default; GSAP swaps to light on hover */
+.btn-pill--hire {
+  background: #707070;
+  color: #ffffff;
+  flex: 1 1 0;
+  padding: 0 clamp(12px, 1.2vw, 18px);
+}
 
 .btn-pill-arrow {
   font-size: 0.88em;
