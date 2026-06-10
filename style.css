@@ -245,6 +245,14 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ── Time clocks — above service cards ──────────────────── */
+.services-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  width: 100%;
+}
+
 .time-clocks {
   display: flex;
   align-items: baseline;
@@ -252,6 +260,32 @@ a { text-decoration: none; color: inherit; }
   white-space: nowrap;
   align-self: flex-start;
 }
+
+.meet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: clamp(6px, 0.8vh, 10px) clamp(10px, 1.1vw, 16px);
+  border: 0.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.28s var(--ease-back);
+}
+.meet-pill:hover {
+  background: rgba(228, 2, 2, 0.10);
+  border-color: rgba(228, 2, 2, 0.45);
+  color: var(--text-light, #fff);
+  transform: translateY(-1px);
+}
+.meet-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.meet-pill-arrow { font-size: 0.95em; flex-shrink: 0; }
 .time-pill__time {
   font-family: var(--font-sans);
   font-weight: var(--fw-light);
@@ -482,14 +516,6 @@ a { text-decoration: none; color: inherit; }
   flex: 1 1 0;
   padding: 0 clamp(12px, 1.2vw, 18px);
 }
-/* Hire on Contra — contracted (1 part) by default; GSAP swaps to light on hover */
-.btn-pill--hire {
-  background: #707070;
-  color: #ffffff;
-  flex: 1 1 0;
-  padding: 0 clamp(12px, 1.2vw, 18px);
-}
-
 .btn-pill-arrow {
   font-size: 0.88em;
   flex-shrink: 0;
@@ -767,6 +793,10 @@ a { text-decoration: none; color: inherit; }
     right: var(--page-x);
     z-index: 20;
     align-items: baseline;
+  }
+  .services-top-row {
+    justify-content: center;
+    margin-bottom: clamp(8px, 1.5vh, 16px);
   }
   .grid-area-hero     { order: 3; flex-shrink: 0; align-self: stretch; width: 100%; display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(8px, 2vh, 20px); padding-bottom: 0; }
   /* Typewriter lives in the normal flow at the bottom on mobile */

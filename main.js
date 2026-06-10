@@ -291,14 +291,12 @@ function initHover() {
 function initPillButtons() {
   const btnContact = document.getElementById('btn-contact');
   const btnResume  = document.getElementById('btn-resume');
-  const btnHire    = document.getElementById('btn-hire');
   if (!btnContact || !btnResume) return;
 
   const pills = [
     { id: 'contact', el: btnContact },
     { id: 'resume',  el: btnResume  },
   ];
-  if (btnHire) pills.push({ id: 'hire', el: btnHire });
 
   const DUR        = 0.55;
   const EASE       = 'power3.inOut';
